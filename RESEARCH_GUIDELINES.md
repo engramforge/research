@@ -4,7 +4,7 @@
 **Maintained by:** Engineering Leadership  
 **Version:** 1.3 — December 2026  
 **Canonical location:** [engramforge/research/RESEARCH_GUIDELINES.md](https://github.com/engramforge/research/blob/main/RESEARCH_GUIDELINES.md)  
-**Status:** Ratified controls; proposed repository revision pending review and merge
+**Ratification:** EF-R01–EF-R08 ratified 2026-12-11. Effective upon adoption of this revision; no execution or deployment authorized.
 
 ---
 
@@ -247,6 +247,34 @@ Measure utility against the frozen baseline, including reliability, accuracy, se
 ### 3.10.1 Minimum registration and disposition record
 
 For each claim and each individually ratified clause, record: protocol/version/digest; hypothesis and clause IDs; baseline and scope; input/implementation manifest; evidence prerequisites; metric and independent unit; minimum useful effect; numeric/categorical falsification, support, null, indeterminate and invalid conditions; binding disposition; required runtime receipts; authority, ratification timestamp and approved digest. Record outcome separately with actual measured values, trigger status, evidence hashes, costs and final disposition. Missing thresholds or approvals remain PENDING/BLOCKED; never invent or infer them. Freeze the registration before any confirmatory measurement.
+
+
+For an operational record, use a machine-readable equivalent of the following. Placeholder values do not authorize execution. Hash the canonical registration payload excluding the ratification receipt itself to avoid circularity.
+
+```yaml
+kill_clause:
+  id: K01
+  hypothesis_id: H01
+  protocol_version: null
+  claim: null
+  baseline: null
+  evidence_prerequisites: []
+  metric: null
+  unit_of_analysis: null
+  minimum_useful_effect: null
+  falsification_condition: null
+  support_condition: null
+  null_condition: null
+  indeterminate_condition: null
+  invalidation_condition: null
+  disposition_on_trigger: null
+  required_runtime_receipts: []
+  ratification:
+    status: PENDING
+    authority: null
+    protocol_digest: null
+    ratified_at: null
+```
 
 ### 3.10.2 Origin and precedence
 
@@ -507,9 +535,7 @@ Each published study must include at least one SVG diagram. Recommended placemen
 
 ## 7. Pre-Publication Checklist
 
-Before any study is published, it must pass all three review columns:
-
-Complete the applicable checklist columns below; confirmatory research also requires the integrity gate.
+Before publication, all applicable checklist items must pass. Confirmatory claims require all eight integrity controls; any non-applicable item must be justified, not counted as an observed pass.
 
 ### Tone & Claims
 - [ ] No "first to" / "novel" / "groundbreaking" claims
@@ -873,12 +899,11 @@ DOCUMENT TO REVIEW:
 
 For this sub-prompt also require all eight §3.10 integrity checklist items, marking missing or inapplicable evidence explicitly and never inferring compliance.
 
-This is a focused, faster check that only evaluates the 48 checklist items from Section 7. Use it as a final gate after the main review has already been passed and edits have been applied.
+This is a focused check of all 56 checklist items from Section 7 (48 original plus eight integrity controls). Use it as a final gate after the main review has already been passed and edits have been applied.
 
 ```
 You are running a final pre-publication checklist on an engineering study.
-Evaluate the document below against each item. Mark each ✅ PASS or ❌ FAIL
-with a brief note. Do not suggest rewrites — just flag pass/fail.
+Evaluate the document and linked evidence against each item. Mark PASS, FAIL, BLOCKED or justified N/A with a brief note. Never infer evidence or approval. Do not suggest rewrites.
 
 ## Tone & Claims
 1.  No "first to" / "novel" / "groundbreaking" claims
@@ -936,6 +961,16 @@ with a brief note. Do not suggest rewrites — just flag pass/fail.
 47. .gitignore excludes .env, credentials, caches
 48. Licensed under MIT
 
+## Confirmatory integrity (§3.10)
+49. EF-R01: individually ratified frozen kill clauses with binding dispositions
+50. EF-R02: frozen material variables and development/confirmatory separation
+51. EF-R03: observed runtime evidence, run binding and negative controls
+52. EF-R04: independent deterministic double-pass receipts, stochastic system distinguished
+53. EF-R05: sealed labels, blind review, custody and independence limitations
+54. EF-R06: AI roles, access, verification and human accountability
+55. EF-R07: dispositions applied and null/failed/invalid evidence retained
+56. EF-R08: all-attempt cost ledger, licensing and separate adoption authorization
+
 ## Output Format
 
 | #  | Item | Status | Note |
@@ -944,7 +979,7 @@ with a brief note. Do not suggest rewrites — just flag pass/fail.
 | 2  | ... | ... | ... |
 ...
 
-**Result: PASS (48/48) or FAIL (N/48) — list failing items**
+**Result: PASS only if all applicable items pass; otherwise FAIL or BLOCKED. Report counts of PASS, FAIL, BLOCKED and justified N/A out of 56. List unresolved items.**
 
 ---
 
@@ -965,7 +1000,7 @@ DOCUMENT TO REVIEW:
 3. Run main conformance review (9.1)
 4. Apply fixes to both the study document and repo artifacts
 5. Run checklist sub-prompt (9.2) as final gate
-6. Publish when 48/48 items pass
+6. Publish only after all applicable items pass and publication is separately authorized
 
 ---
 
@@ -989,7 +1024,6 @@ New studies should reference this governance document, use the template in Secti
 | 1.0 | February 2026 | Initial publication. Extracted from llm-codebench and llm-evaluator pilot studies. |
 | 1.1 | February 2026 | Added Section 5 (Code & Data Repository). Research artifacts published to engramforge/research under MIT license. Updated checklist to 41 items. Added TOC requirement. |
 | 1.2 | February 2026 | Added §3.6 Hypothesis Testing (Kruskal-Wallis, Mann-Whitney U, Friedman). Added §3.7 Experimental Controls. Added §3.8 Publication-Grade Sample Sizes. Added §3.9 Confound Identification. Added §4.1 Related Work requirements. Added §4.2 AI Assistance Disclosure. Renumbered Required Sections to include Related Work and Statistical Analysis. Updated checklists to 48 items. |
-
 | 1.3 | December 2026 | Consolidates v1.2 with individually ratified EF-R01–EF-R08, research lifecycle gates, binding dispositions, registration template, and conformance updates. |
 
 ---
